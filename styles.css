@@ -1,0 +1,252 @@
+body {
+    font-family: sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: #007BFF;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+header {
+    background-color: #fff;
+    padding: 16px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+nav {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 18px;
+}
+
+nav a {
+    color: #333;
+    padding: 8px 12px;
+}
+
+nav a:hover {
+    color: #007BFF;
+    text-decoration: none;
+}
+
+
+main {
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+h1, h2, p {
+    margin-bottom: 16px;
+    margin-top: 0;
+}
+
+.main-banner, .responsive-img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+}
+
+.card-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.card {
+    background: #fff;
+    padding: 16px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+}
+
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 64px;
+}
+
+/* --- Site-wide header / nav / footer styles for uniform layout --- */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    display: inline-block;
+    transition: transform 300ms ease; /* transform on hover */
+}
+
+.brand:focus,
+.brand:focus-visible {
+    outline: 3px solid #ffd54f; /* :focus pseudoclass */
+}
+
+.brand:hover .logo {
+    transform: rotate(-6deg) scale(1.03); /* rotate + scale transform */
+}
+
+.site-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+.main-nav li:nth-child(2) a {
+    /* highlight the second menu item using :nth-child */
+    color: #2b9cff;
+}
+
+.main-nav a {
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: transform 200ms ease, background-color 200ms ease; /* transitions */
+}
+
+.main-nav a:hover {
+    background-color: rgba(43, 156, 255, 0.08);
+    transform: translateY(-3px); /* translate transform */
+}
+
+.main-nav a:focus {
+    box-shadow: 0 0 0 3px rgba(43,156,255,0.12);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #fff;
+    transition: transform 200ms ease;
+}
+
+.btn.primary { background: #2b9cff; }
+.btn.secondary { background: #1f7a9b; }
+
+.btn:not(.primary) {
+    /* :not pseudoclass */
+    opacity: 0.95;
+}
+
+.btn:hover { transform: scale(1.03) rotate(-1deg); }
+
+/* Social icons: simple colored circles with single-letter labels inside anchors */
+.social-icons { display: inline-flex; gap: 8px; align-items: center; }
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.icon.facebook { background-color: #3b5998; }
+.icon.twitter { background-color: #1da1f2; }
+.icon.instagram { background: radial-gradient(circle at 30% 30%, #fccc63 0%, #f77737 30%, #c32aa3 70%); }
+
+.icon:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+
+/* small animation for the site title for subtle interactivity */
+@keyframes titlePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+.site-title { animation: titlePulse 6s ease-in-out infinite; }
+
+/* About/section layout tweaks and responsive behavior */
+.about-text, .content-page { margin-bottom: 16px; }
+
+/* Make the about section a two-column layout so the image sits beside the text */
+.about-intro {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+.about-intro .about-text {
+    flex: 1 1 0;
+}
+.about-intro .about-image {
+    flex: 0 0 260px; /* fixed-ish column for the image */
+}
+.about-intro .about-image img,
+#me {
+    float: none; /* remove float; flex will control layout */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .main-nav ul { flex-wrap: wrap; }
+    /* stack the about section on narrower screens */
+    .about-intro { flex-direction: column; }
+    .about-intro .about-image { width: 100%; }
+}
+
+@media (max-width: 600px) {
+    /* ensure the image is centered and not too wide on small screens */
+    .about-intro .about-image img { margin: 0 auto 1rem; max-width: 60%; }
+}
